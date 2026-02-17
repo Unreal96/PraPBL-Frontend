@@ -1,10 +1,10 @@
 .dashboard {
   min-height: 100vh;
-  background: #fff8f3;
+  background: #F5F9FC;
 }
 
 .navbar {
-  background: #e67e22;
+  background: #4A90E2;
   color: white;
   padding: 1rem 2rem;
   display: flex;
@@ -41,8 +41,8 @@
 }
 
 .role-badge.admin {
-  background: #ffd700;
-  color: #333;
+  background: #5BA3E8;
+  color: white;
 }
 
 .role-badge.user {
@@ -52,7 +52,7 @@
 
 .btn-logout {
   background: white;
-  color: #e67e22;
+  color: #4A90E2;
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 5px;
@@ -61,7 +61,7 @@
 }
 
 .btn-logout:hover {
-  background: #ffe8d9;
+  background: #E3F2FD;
 }
 
 .tabs {
@@ -84,12 +84,12 @@
 }
 
 .tabs button.active {
-  color: #e67e22;
-  border-bottom-color: #e67e22;
+  color: #4A90E2;
+  border-bottom-color: #4A90E2;
 }
 
 .tabs button:hover {
-  color: #e67e22;
+  color: #4A90E2;
 }
 
 .content {
@@ -118,7 +118,7 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  border-left: 4px solid #e67e22;
+  border-left: 4px solid #4A90E2;
   transition: all 0.2s ease;
   position: relative;
 }
@@ -128,7 +128,7 @@
 }
 
 .room-icon {
-  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  background: linear-gradient(135deg, #64B5F6 0%, #4A90E2 100%);
   width: 100px;
   display: flex;
   flex-direction: column;
@@ -219,7 +219,7 @@
   padding: 0.8rem 1rem;
   background: #f5f5f5;
   border-radius: 2px;
-  border-left: 3px solid #e67e22;
+  border-left: 3px solid #4A90E2;
 }
 
 .info-item.full-width {
@@ -252,12 +252,12 @@
   justify-content: center;
   padding: 1.5rem;
   gap: 0.6rem;
-  background: #fef5f1;
-  border-left: 1px solid #ffe8d9;
+  background: #F0F8FF;
+  border-left: 1px solid #E3F2FD;
 }
 
 .btn-book-room {
-  background: #e67e22;
+  background: #4A90E2;
   color: white;
   border: none;
   padding: 0.9rem 1.5rem;
@@ -272,7 +272,7 @@
 }
 
 .btn-book-room:hover {
-  background: #d35400;
+  background: #357ABD;
 }
 
 .btn-delete-small {
@@ -319,7 +319,7 @@
   padding: 1.5rem;
   border-radius: 2px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #e67e22;
+  border-left: 4px solid #4A90E2;
 }
 
 .booking-header {
@@ -352,7 +352,7 @@
 }
 
 .status-badge.status-pending {
-  background: #f39c12;
+  background: #4A90E2;
   color: white;
 }
 
@@ -406,12 +406,12 @@
 }
 
 .btn-primary {
-  background: #e67e22;
+  background: #4A90E2;
   color: white;
 }
 
 .btn-primary:hover {
-  background: #d35400;
+  background: #357ABD;
 }
 
 .btn-success {
@@ -449,8 +449,8 @@
 
 .no-data-message {
   grid-column: 1 / -1;
-  background: #fff5eb;
-  border: 2px solid #f39c12;
+  background: #E8F4F8;
+  border: 2px solid #4A90E2;
   border-radius: 10px;
   padding: 2rem;
   text-align: center;
@@ -473,7 +473,7 @@
 }
 
 .status-pending {
-  color: #f39c12;
+  color: #4A90E2;
   font-weight: 600;
 }
 
@@ -585,7 +585,7 @@
 .filter-group input:focus,
 .filter-group select:focus {
   outline: none;
-  border-color: #e67e22;
+  border-color: #4A90E2;
 }
 
 /* History Modal Styles */
@@ -599,10 +599,10 @@
 }
 
 .history-item {
-  background: #fff5f0;
+  background: #EBF5FB;
   padding: 1rem;
   border-radius: 8px;
-  border-left: 4px solid #e67e22;
+  border-left: 4px solid #4A90E2;
 }
 
 .history-status {
@@ -626,7 +626,7 @@
 
 /* Additional Button Styles */
 .btn-info {
-  background: #e59866;
+  background: #64B5F6;
   color: white;
   padding: 0.5rem 1rem;
   border: none;
@@ -637,7 +637,7 @@
 }
 
 .btn-info:hover {
-  background: #d68910;
+  background: #42A5F5;
 }
 
 /* Status Cancelled */

@@ -240,8 +240,8 @@ export default function MainPage() {
                           <span className={`status-${booking.status.toLowerCase()}`} style={{ 
                             padding: '4px 12px', 
                             borderRadius: '12px',
-                            backgroundColor: booking.status === 'Approved' ? '#d4edda' : booking.status === 'Pending' ? '#fff3cd' : '#f8d7da',
-                            color: booking.status === 'Approved' ? '#155724' : booking.status === 'Pending' ? '#856404' : '#721c24',
+                            backgroundColor: booking.status === 'Approved' ? '#d4edda' : booking.status === 'Pending' ? '#E3F2FD' : '#f8d7da',
+                            color: booking.status === 'Approved' ? '#155724' : booking.status === 'Pending' ? '#1565C0' : '#721c24',
                             fontSize: '13px',
                             fontWeight: 'bold'
                           }}>

@@ -39,19 +39,18 @@ export default function Dashboard() {
   useEffect(() => {
     loadRooms();
     loadMyBookings();
+    // Load all bookings for both Admin and User to search
+    loadFilteredBookings();
     if (user?.role === 'Admin') {
-      loadFilteredBookings();
       loadAllRoomsForAdmin();
     }
   }, [user]);
 
   useEffect(() => {
-    if (user?.role === 'Admin') {
-      if (activeTab === 'bookings') {
-        loadFilteredBookings();
-      } else if (activeTab === 'manageRooms') {
-        loadAllRoomsForAdmin();
-      }
+    if (activeTab === 'bookings') {
+      loadFilteredBookings();
+    } else if (activeTab === 'manageRooms' && user?.role === 'Admin') {
+      loadAllRoomsForAdmin();
     }
   }, [filterForm, activeTab]);
 
@@ -230,21 +229,19 @@ export default function Dashboard() {
         >
           Peminjaman Saya
         </button>
+        <button
+          className={activeTab === 'bookings' ? 'active' : ''}
+          onClick={() => setActiveTab('bookings')}
+        >
+          Cari Peminjaman
+        </button>
         {user?.role === 'Admin' && (
-          <>
-            <button
-              className={activeTab === 'bookings' ? 'active' : ''}
-              onClick={() => setActiveTab('bookings')}
-            >
-              Cari Peminjaman
-            </button>
-            <button
-              className={activeTab === 'manageRooms' ? 'active' : ''}
-              onClick={() => setActiveTab('manageRooms')}
-            >
-              Kelola Ruangan
-            </button>
-          </>
+          <button
+            className={activeTab === 'manageRooms' ? 'active' : ''}
+            onClick={() => setActiveTab('manageRooms')}
+          >
+            Kelola Ruangan
+          </button>
         )}
       </div>
 
@@ -300,19 +297,21 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <div className="room-action-section">
-                      <button
-                        onClick={() => {
-                          setSelectedRoom(room.id);
-                          setShowBookingForm(true);
-                        }}
-                        className="btn-book-room"
-                      >
-                        Pinjam Ruangan
-                      </button>
                       {user?.role === 'Admin' && (
-                        <button onClick={() => handleDeleteRoom(room.id)} className="btn-delete-small">
-                          Hapus
-                        </button>
+                        <>
+                          <button
+                            onClick={() => {
+                              setSelectedRoom(room.id);
+                              setShowBookingForm(true);
+                            }}
+                            className="btn-book-room"
+                          >
+                            Pinjam Ruangan
+                          </button>
+                          <button onClick={() => handleDeleteRoom(room.id)} className="btn-delete-small">
+                            Hapus
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -427,7 +426,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        {activeTab === 'bookings' && user?.role === 'Admin' && (
+        {activeTab === 'bookings' && (
           <div>
             <h2>Cari Peminjaman</h2>
             
@@ -486,21 +485,23 @@ export default function Dashboard() {
                     <p><strong>Status:</strong> <span className={`status-${booking.status.toLowerCase()}`}>{booking.status}</span></p>
                     {booking.notes && <p><strong>Catatan:</strong> {booking.notes}</p>}
                     <p><strong>Dibuat:</strong> {new Date(booking.createdAt).toLocaleString()}</p>
-                    <div className="booking-actions">
-                      <button onClick={() => loadBookingHistory(booking.id)} className="btn-info">
-                        Lihat Riwayat Status
-                      </button>
-                      {booking.status === 'Pending' && (
-                        <>
-                          <button onClick={() => handleApproveBooking(booking.id)} className="btn-success">
-                            Setujui
-                          </button>
-                          <button onClick={() => handleRejectBooking(booking.id)} className="btn-danger">
-                            Tolak
-                          </button>
-                        </>
-                      )}
-                    </div>
+                    {user?.role === 'Admin' && (
+                      <div className="booking-actions">
+                        <button onClick={() => loadBookingHistory(booking.id)} className="btn-info">
+                          Lihat Riwayat Status
+                        </button>
+                        {booking.status === 'Pending' && (
+                          <>
+                            <button onClick={() => handleApproveBooking(booking.id)} className="btn-success">
+                              Setujui
+                            </button>
+                            <button onClick={() => handleRejectBooking(booking.id)} className="btn-danger">
+                              Tolak
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))
               )}

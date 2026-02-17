@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, #e67e22 0%, #c0392b 100%);
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
 }
 
 .auth-card {
@@ -24,7 +24,7 @@
 
 .auth-card h2 {
   margin-bottom: 1.5rem;
-  color: #e67e22;
+  color: #4A90E2;
   text-align: center;
   font-size: 1.8rem;
   font-weight: 700;
@@ -52,13 +52,13 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #e67e22;
+  border-color: #4A90E2;
 }
 
 .btn-primary {
   width: 100%;
   padding: 0.75rem;
-  background: #e67e22;
+  background: #4A90E2;
   color: white;
   border: none;
   border-radius: 5px;
@@ -69,12 +69,12 @@
 }
 
 .btn-primary:hover {
-  background: #d35400;
+  background: #357ABD;
 }
 
 .error {
   color: #e53e3e;
-  background: #fff5f5;
+  background: #F0F8FF;
   padding: 0.75rem;
   border-radius: 5px;
   margin: 1rem 0;
@@ -88,7 +88,7 @@
 }
 
 .auth-link a {
-  color: #e67e22;
+  color: #4A90E2;
   text-decoration: none;
   font-weight: 600;
 }
@@ -100,8 +100,8 @@
 .auth-info {
   margin-top: 1.5rem;
   padding: 1rem;
-  background: #fff5f0;
-  border-left: 4px solid #e67e22;
+  background: #EBF5FB;
+  border-left: 4px solid #4A90E2;
   border-radius: 5px;
   text-align: center;
 }
